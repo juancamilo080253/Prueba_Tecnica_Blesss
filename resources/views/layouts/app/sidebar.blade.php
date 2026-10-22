@@ -17,7 +17,7 @@
                         {{ __('Dashboard') }}
                     </flux:sidebar.item>
 
-                    <flux:sidebar.item icon="users" :href="route('admin')" :current="request()->routeIs('dashboard')" wire:navigate>
+                    <flux:sidebar.item icon="users" :href="route('admin.customers.index')" :current="request()->routeIs('admin.customers.index')" wire:navigate>
                         {{ __('Customers') }}
                     </flux:sidebar.item>
 
