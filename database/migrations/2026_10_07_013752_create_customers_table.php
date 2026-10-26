@@ -13,8 +13,10 @@ return new class extends Migration
     {
         Schema::create('customers', function (Blueprint $table) {
             $table->id();
+            $table->string('document_type')->default('CC');
             $table->string('document_number')->unique();
             $table->string('name');
+            $table->string('email')->unique();
             $table->string('address');
             $table->string('phone');
             $table->timestamps();

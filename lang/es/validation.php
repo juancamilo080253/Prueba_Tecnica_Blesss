@@ -286,5 +286,6 @@ return [
         'winner'                   => 'ganador',
         'work'                     => 'trabajo',
         'year'                     => 'año',
+        'document_number'          => 'número de documento',
     ],
 ];

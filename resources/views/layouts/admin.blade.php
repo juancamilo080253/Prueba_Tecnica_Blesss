@@ -15,6 +15,9 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
+    {{-- SweetAlert2 --}}
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
     @fonts
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -24,7 +27,7 @@
 
 <body class="min-h-screen bg-white dark:bg-zinc-800">
     <flux:sidebar sticky collapsible="mobile"
-        class="border-e border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
+        class="w-52 border-e border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
         <flux:sidebar.header>
             <x-app-logo :sidebar="true" href="{{ route('admin.dashboard') }}" wire:navigate />
             <flux:sidebar.collapse class="lg:hidden" />
@@ -116,6 +119,17 @@
     @endpersist
 
     @fluxScripts
+
+    @if (session('swal'))
+
+        <script>
+            Swal.fire(@json(session('swal')));
+        </script>
+
+    @endif
+
+    @stack('js')
+
 </body>
 
 </html>

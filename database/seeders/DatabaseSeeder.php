@@ -30,7 +30,7 @@ class DatabaseSeeder extends Seeder
             'password' => bcrypt('12345678'), // Cambia la contraseña según tus necesidades
         ]);
 
-        Customer::factory(10)->create();
+        Customer::factory(25)->create();
 
         Product::factory(8)->create();
 

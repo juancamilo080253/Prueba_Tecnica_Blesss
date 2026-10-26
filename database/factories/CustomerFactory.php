@@ -18,8 +18,10 @@ class CustomerFactory extends Factory
     public function definition(): array
     {
         return [
+            'document_type' => fake()->randomElement(['CC', 'CE', 'NIT', 'PASSPORT']),
             'document_number' => fake()->unique()->randomNumber(8, true),
             'name' => fake()->name(),
+            'email' => fake()->unique()->safeEmail(),
             'address' => fake()->address(),
             'phone' => fake()->phoneNumber(),
         ];
