@@ -18,12 +18,18 @@ class ProductFactory extends Factory
     public function definition(): array
     {
         return [
-            'code' => fake()->unique()->bothify('SKU-######'), // Unique SKU code
-            'name' => fake()->word(),
+            'sku' => fake()->unique()->bothify('SKU-######'), // Unique SKU code
+            'name' => fake()->randomElement([
+                'Camiseta Algodón Premium',
+                'Pantalón Jean Clásico',
+                'Zapatos de Cuero Formal',
+                'Gorra Deportiva Ajustable',
+                'Chaqueta Térmica Impermeable',
+            ]),
             'description' => fake()->sentence(),
-            'base_price' => fake()->randomFloat(2, 1, 1000), // Random price between 1 and 1000 with 2 decimal places
-            'is_active' => fake()->boolean(),
-
+            'base_price' => fake()->numberBetween(50000, 300000),
+            'is_active' => fake()->boolean(80), // 80% de probabilidad de que el producto esté activo
+            
         ];
     }
 }

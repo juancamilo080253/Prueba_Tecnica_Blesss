@@ -34,24 +34,46 @@
         </flux:sidebar.header>
 
         <flux:sidebar.nav>
-            <flux:sidebar.group :heading="__('Platform')" class="grid">
 
-                <flux:sidebar.item icon="home" :href="route('admin.dashboard')"
-                    :current="request()->routeIs('admin.dashboard')" wire:navigate>
-                    {{ __('Dashboard') }}
+            <flux:sidebar.item icon="home" :href="route('admin.dashboard')"
+                :current="request()->routeIs('admin.dashboard')" wire:navigate>
+                {{ __('Home') }}
+            </flux:sidebar.item>
+
+            <flux:sidebar.item icon="users" :href="route('admin.customers.index')"
+                :current="request()->routeIs('admin.customers.index')" wire:navigate>
+                {{ __('Customers') }}
+            </flux:sidebar.item>
+
+            <flux:sidebar.group expandable :heading="__('Platform')" class="grid">
+
+                <flux:sidebar.item icon="table-cells" :href="route('admin.products.index')"
+                    :current="request()->routeIs('admin.products.index')" wire:navigate>
+                    {{ __('Products') }}
                 </flux:sidebar.item>
 
-                <flux:sidebar.item icon="users" :href="route('admin.customers.index')"
-                    :current="request()->routeIs('admin.customers.index')" wire:navigate>
-                    {{ __('Customers') }}
+                <flux:sidebar.item icon="table-cells" :href="route('admin.products.index')"
+                    :current="request()->routeIs('admin.products.index')" wire:navigate>
+                    {{ __('Sizes') }}
+                </flux:sidebar.item>
+
+                <flux:sidebar.item icon="swatch" :href="route('admin.products.index')"
+                    :current="request()->routeIs('admin.products.index')" wire:navigate>
+                    {{ __('Colors') }}
                 </flux:sidebar.item>
 
             </flux:sidebar.group>
+
+            <flux:sidebar.item icon="building-storefront" :href="route('admin.orders.index')"
+                :current="request()->routeIs('admin.orders.index')" wire:navigate>
+                {{ __('Orders') }}
+            </flux:sidebar.item>
+
         </flux:sidebar.nav>
 
         <flux:spacer />
 
-        {{--<flux:sidebar.nav>
+        {{-- <flux:sidebar.nav>
                 <flux:sidebar.item icon="folder-git-2" href="https://github.com/laravel/livewire-starter-kit" target="_blank">
                     {{ __('Repository') }}
                 </flux:sidebar.item>
@@ -109,6 +131,18 @@
     </flux:header>
 
     <flux:main>
+        @if ($errors->any())
+            <div
+                style="background-color: #fee2e2; border: 1px solid #ef4444; color: #b91c1c; padding: 1rem; margin-bottom: 1rem; border-radius: 0.5rem;">
+                <strong>¡Ups! Hubo errores en la validación:</strong>
+                <ul style="margin-top: 0.5rem; list-style-type: disc; padding-left: 1.25rem;">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
         {{ $slot }}
     </flux:main>
 
@@ -121,11 +155,9 @@
     @fluxScripts
 
     @if (session('swal'))
-
         <script>
             Swal.fire(@json(session('swal')));
         </script>
-
     @endif
 
     @stack('js')

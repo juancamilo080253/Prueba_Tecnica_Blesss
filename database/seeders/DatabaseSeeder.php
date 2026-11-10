@@ -3,13 +3,12 @@
 namespace Database\Seeders;
 
 use App\Models\Customer;
-use App\Models\Inventory;
 use App\Models\Order;
 use App\Models\OrderDetail;
 use App\Models\Product;
 use App\Models\Size;
 use App\Models\User;
-use Database\Factories\CustomerFactory;
+use App\Models\Variant;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -34,15 +33,18 @@ class DatabaseSeeder extends Seeder
 
         Product::factory(8)->create();
 
-        Size::factory(5)->create();
-
+        $this->call([
+            ColorSeeder::class,
+            SizeSeeder::class,
+        ]);
+        
         $combinations = Product::all()
             ->crossJoin(Size::all())
             ->shuffle()
             ->take(20);
 
         foreach ($combinations as [$product, $size]) {
-            Inventory::create([
+            Variant::create([
                 'product_id' => $product->id,
                 'size_id' => $size->id,
                 'stock' => fake()->numberBetween(0, 50),

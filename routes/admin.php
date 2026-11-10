@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\Admin\CustomerController;
+use App\Http\Controllers\admin\OrderController;
+use App\Http\Controllers\Admin\ProductController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -9,3 +11,5 @@ Route::get('/', function () {
 })->name('dashboard');
 
 Route::resource('customers', CustomerController::class);
+Route::resource('products', ProductController::class);
+Route::resource('orders', OrderController::class);

@@ -83,7 +83,7 @@
 
                         {{-- Fecha de registro del cliente --}}
                         <flux:table.cell>
-                            {{ $customer->created_at }}
+                            {{ $customer->created_at->format('j M Y g:i A') }}
                         </flux:table.cell>
 
                         <!-- Menú Dropdown para limpiar la tabla (UX limpia) -->

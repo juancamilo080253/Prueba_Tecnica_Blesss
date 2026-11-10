@@ -16,8 +16,8 @@ class OrderDetail extends Model
         return $this->belongsTo(Order::class);
     }
 
-    public function inventory()
+    public function variant()
     {
-        return $this->belongsTo(Inventory::class);
+        return $this->belongsTo(Variant::class);
     }
 }

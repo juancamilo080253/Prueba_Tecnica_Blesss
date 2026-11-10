@@ -19,7 +19,7 @@ class OrderDetailFactory extends Factory
     {
         return [
             'order_id' => \App\Models\Order::all()->random()->id,
-            'inventory_id' => \App\Models\Inventory::all()->random()->id,
+            'variant_id' => \App\Models\Variant::all()->random()->id,
             'quantity' => fake()->numberBetween(1,10),
             'unit_price' => fake()->randomFloat(2, 1, 100),
         ];

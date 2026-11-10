@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('order_details', function (Blueprint $table) {
             $table->id();
             $table->foreignId('order_id')->constrained('orders')->cascadeOnDelete();
-            $table->foreignId('inventory_id')->constrained('inventories');
+            $table->foreignId('variant_id')->constrained('variants');
 
             // Congelamos los precios al momento de la venta
             $table->unsignedInteger('quantity'); //integer sin signo evitar negativos

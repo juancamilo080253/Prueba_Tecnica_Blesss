@@ -5,10 +5,19 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Inventory extends Model
+class Variant extends Model
 {
-    /** @use HasFactory<\Database\Factories\InventoryFactory> */
+    /** @use HasFactory<\Database\Factories\VariantFactory> */
     use HasFactory;
+
+    protected $fillable = [
+        'product_id',
+        'size_id',
+        'color_id',
+        'sku',
+        'image_path',
+        'stock',
+    ];
 
     //Relaciones Uno a muchos
 

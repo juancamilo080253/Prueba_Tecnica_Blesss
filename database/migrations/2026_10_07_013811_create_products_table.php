@@ -13,11 +13,12 @@ return new class extends Migration
     {
         Schema::create('products', function (Blueprint $table) {
             $table->id();
-            $table->string('code')->unique(); //SKU
+            $table->string('sku')->unique();
             $table->string('name');
             $table->text('description')->nullable();
-            $table->decimal('base_price', 12, 2); // Hasta 999.999.99,99
-            $table->boolean('is_active')->default(true);
+            $table->decimal('base_price', 12, 0); // Hasta 9.999.999.999
+            $table->boolean('is_active')->default(false);
+            $table->string('image_path')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });
