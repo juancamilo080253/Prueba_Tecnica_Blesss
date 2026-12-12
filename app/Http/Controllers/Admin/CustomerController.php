@@ -15,8 +15,8 @@ class CustomerController extends Controller
      */
     public function index()
     {
-        $customers = Customer::latest('id')->paginate();
-        return view('admin.customers.index', compact('customers'));
+        // $customers = Customer::latest('id')->paginate();
+        return view('admin.customers.index');
     }
 
     /**
@@ -39,16 +39,12 @@ class CustomerController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:customers,email',
             'phone' => 'nullable|string|max:20',
-            'address' => 'nullable|string|max:255',
+            'address' => 'string|max:255',
         ]);
 
         Customer::create($data);
 
-        session()->flash('swal', [
-           'icon' => 'success',
-           'title' => '¡Cliente Creado!',
-           'text' => 'El cliente ha sido creado correctamente.',
-        ]);
+        $this->toast('¡Cliente creado!', 'El cliente ha sido creado correctamente.', 'success');
 
         return redirect()->route('admin.customers.index');
     }
@@ -84,11 +80,7 @@ class CustomerController extends Controller
 
         $customer->update($data);
 
-        session()->flash('swal', [
-            'icon' => 'success',
-            'title' => '¡Cliente Actualizado!',
-            'text' => 'El cliente ha sido actualizado correctamente.',
-        ]);
+        $this->toast('¡Cliente actualizado!', 'El cliente ha sido actualizado correctamente.', 'success');
 
         return redirect()->route('admin.customers.index');
     }
@@ -100,11 +92,7 @@ class CustomerController extends Controller
     {
         $customer->delete();
 
-        session()->flash('swal', [
-            'icon' => 'success',
-            'title' => '¡Cliente eliminado!',
-            'text' => 'El cliente se ha eliminado correctamente'
-        ]);
+        $this->toast('¡Cliente eliminado!', 'El cliente se ha eliminado correctamente.', 'success');
 
         return redirect()->route('admin.customers.index');
 

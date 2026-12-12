@@ -42,10 +42,10 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <!-- Tipo de documento -->
                             <div>
-                                <flux:select label="Tipo de Documento" name="document_type" :value="old('document_type')"
+                                <flux:select label="Tipo de Documento" name="document_type"
                                     placeholder="Selecciona el tipo de documento" icon="user" required >
                                     @foreach ($type_document as $type)
-                                        <flux:select.option value="{{ $type->value }}" :selected="$type == old('$type')" >
+                                        <flux:select.option value="{{ $type->value }}" :selected="$type->value == old('document_type')" >
                                             {{$type->label()}}
                                         </flux:select.option>
                                     @endforeach

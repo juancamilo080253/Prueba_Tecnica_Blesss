@@ -1,4 +1,4 @@
-@props(['title' => 'Prueba Tecnica Bless'])
+@props(['title' => 'Panel Administrativo'])
 
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="dark">
@@ -19,7 +19,8 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     @fonts
-
+    <tallstackui:script />
+    
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @fluxAppearance
 
@@ -41,31 +42,26 @@
             </flux:sidebar.item>
 
             <flux:sidebar.item icon="users" :href="route('admin.customers.index')"
-                :current="request()->routeIs('admin.customers.index')" wire:navigate>
+                :current="request()->routeIs('admin.customers.*')" wire:navigate>
                 {{ __('Customers') }}
             </flux:sidebar.item>
 
-            <flux:sidebar.group expandable :heading="__('Platform')" class="grid">
+            <flux:sidebar.group expandable :expanded="request()->routeIs('admin.products.*', 'admin.sizes.*')" :heading="__('Platform')" class="grid">
 
-                <flux:sidebar.item icon="table-cells" :href="route('admin.products.index')"
-                    :current="request()->routeIs('admin.products.index')" wire:navigate>
+                <flux:sidebar.item icon="package-search" :href="route('admin.products.index')"
+                    :current="request()->routeIs('admin.products.*')" wire:navigate>
                     {{ __('Products') }}
                 </flux:sidebar.item>
 
-                <flux:sidebar.item icon="table-cells" :href="route('admin.products.index')"
-                    :current="request()->routeIs('admin.products.index')" wire:navigate>
+                <flux:sidebar.item icon="pencil-ruler" :href="route('admin.sizes.index')"
+                    :current="request()->routeIs('admin.sizes.*')" wire:navigate>
                     {{ __('Sizes') }}
-                </flux:sidebar.item>
-
-                <flux:sidebar.item icon="swatch" :href="route('admin.products.index')"
-                    :current="request()->routeIs('admin.products.index')" wire:navigate>
-                    {{ __('Colors') }}
                 </flux:sidebar.item>
 
             </flux:sidebar.group>
 
             <flux:sidebar.item icon="building-storefront" :href="route('admin.orders.index')"
-                :current="request()->routeIs('admin.orders.index')" wire:navigate>
+                :current="request()->routeIs('admin.orders.*')" wire:navigate>
                 {{ __('Orders') }}
             </flux:sidebar.item>
 
@@ -142,6 +138,9 @@
                 </ul>
             </div>
         @endif
+
+        <x-ts-toast />
+        <x-ts-dialog />
 
         {{ $slot }}
     </flux:main>
