@@ -15,15 +15,15 @@ class ProductController extends Controller
      */
     public function index()
     {
-        $products = Product::latest('id')
-            ->with([
-                'variants' => fn ($query) => $query->with('size')->orderBy('size_id'),
-            ])
-            ->paginate();
+        // $products = Product::latest('id')
+        //     ->with([
+        //         'variants' => fn ($query) => $query->with('size')->orderBy('size_id'),
+        //     ])
+        //     ->paginate();
 
         // return $products;
 
-        return view('admin.products.index', compact('products'));
+        return view('admin.products.index');
     }
 
     /**
@@ -71,6 +71,8 @@ class ProductController extends Controller
         // 3. Separar las variantes de los datos del producto
         $variants = $data['variants'];
         unset($data['variants']);
+
+        @dump($data, $variants);
 
         // 4. Guardar el producto y sus variantes
         DB::transaction(function () use ($data, $variants) {

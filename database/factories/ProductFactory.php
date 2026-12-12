@@ -26,6 +26,7 @@ class ProductFactory extends Factory
                 'Gorra Deportiva Ajustable',
                 'Chaqueta Térmica Impermeable',
             ]),
+            'image_path' => 'products/' . fake()->image('public/storage/products', 640, 480, 'fashion', false),
             'description' => fake()->sentence(),
             'base_price' => fake()->numberBetween(50000, 300000),
             'is_active' => fake()->boolean(80), // 80% de probabilidad de que el producto esté activo
