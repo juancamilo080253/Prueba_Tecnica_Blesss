@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\order;
+use App\Models\Customer;
+use App\Models\Order;
+use App\Models\Product;
 use Illuminate\Http\Request;
 
 class OrderController extends Controller
@@ -13,7 +15,10 @@ class OrderController extends Controller
      */
     public function index()
     {
-        //
+        // $orders = Order::latest('id')
+        //     ->with(['customer'])->paginate();
+
+        return view('admin.orders.index');
     }
 
     /**
@@ -21,7 +26,14 @@ class OrderController extends Controller
      */
     public function create()
     {
-        //
+        $products = Product::latest('id')
+            ->with([
+                'variants' => fn($query) => $query->with('size')->orderBy('size_id'),
+            ])
+            ->paginate();
+        $customers = Customer::latest('id')->paginate();
+
+        return view('admin.orders.create', compact('customers', 'products'));
     }
 
     /**
@@ -35,15 +47,23 @@ class OrderController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(order $order)
+    public function show(Order $order)
     {
-        //
+        $order->load([
+            'customer',
+            'orderDetails.variant.product',
+            'orderDetails.variant.size',
+        ]);
+
+        // return $order;
+
+        return view('admin.orders.show', compact('order'));
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(order $order)
+    public function edit(Order $order)
     {
         //
     }
@@ -51,7 +71,7 @@ class OrderController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, order $order)
+    public function update(Request $request, Order $order)
     {
         //
     }
@@ -59,7 +79,7 @@ class OrderController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(order $order)
+    public function destroy(Order $order)
     {
         //
     }

@@ -10,6 +10,13 @@ class Order extends Model
     /** @use HasFactory<\Database\Factories\OrderFactory> */
     use HasFactory;
 
+    protected $fillable = [
+        'customer_id',
+        'status',
+        'tax_amount',
+        'total_amount',
+    ];
+
     //Relaciones Uno a muchos
 
     public function customer()

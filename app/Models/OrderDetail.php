@@ -10,6 +10,14 @@ class OrderDetail extends Model
     /** @use HasFactory<\Database\Factories\OrderDetailFactory> */
     use HasFactory;
 
+    protected $fillable = [
+        'order_id',
+        'variant_id',
+        'quantity',
+        'unit_price',
+        'subtotal',
+    ];
+
     //Relaciones Uno a muchos
     public function order()
     {
